@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import VoorWieContent from './VoorWieContent'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/voor-wie' },
   title: 'Voor wie — Begeleiding bij vastlopen',
   description:
     'Nieuw Niveau begeleidt volwassenen die vastlopen: sociaal contact, autisme, wonen & administratie, gezondheid, bemoeizorg en complexe problematiek. Regio Amersfoort, Utrecht Zuidoost en Hilversum.',

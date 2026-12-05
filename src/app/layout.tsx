@@ -4,6 +4,7 @@ import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import CookieBanner from '@/components/CookieBanner'
 import PageTransition from '@/components/PageTransition'
+import { SITE_URL } from '@/siteUrl'
 import './globals.css'
 
 const fraunces = Fraunces({
@@ -24,7 +25,7 @@ const inter = Inter({
 
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://www.nieuwniveau.nl'),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: 'Nieuw Niveau — Ambulante begeleiding Amersfoort',
     template: '%s — Nieuw Niveau',
@@ -71,7 +72,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     description: 'Ambulante WMO-begeleiding voor volwassenen in regio Amersfoort, Utrecht en Hilversum.',
     telephone: '+31614375889',
     email: 'info@nieuwniveau.nl',
-    url: 'https://www.nieuwniveau.nl',
+    url: SITE_URL,
     identifier: { '@type': 'PropertyValue', name: 'KvK', value: '42035269' },
     address: {
       '@type': 'PostalAddress',
@@ -90,6 +91,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     priceRange: 'Via WMO indicatie of PGB',
   }
 
+  // Vertelt Google hoe de website heet, zodat hij als één site met één naam wordt getoond.
+  const websiteData = {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'Nieuw Niveau Begeleiding',
+    alternateName: ['Nieuw Niveau', 'nieuwniveau.nl'],
+    url: `${SITE_URL}/`,
+  }
+
   return (
     <html lang="nl" className={`${fraunces.variable} ${inter.variable}`}>
       <head>
@@ -99,6 +109,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteData) }}
         />
       </head>
       <body>

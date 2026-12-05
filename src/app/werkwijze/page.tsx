@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import WerkwijzeContent from './WerkwijzeContent'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/werkwijze' },
   title: 'Werkwijze — Hoe we werken',
   description:
     'Van aanmelding tot begeleiding op maat in 4 stappen. Nieuw Niveau werkt met Positieve Gezondheid, herstelondersteunend werken en motiverende gespreksvoering. Ambulante begeleiding Amersfoort.',

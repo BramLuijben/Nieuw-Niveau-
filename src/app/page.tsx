@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import HomeContent from './HomeContent'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/' },
   title: 'Nieuw Niveau — Ambulante WMO Begeleiding Amersfoort',
   description:
     'Vastlopen is een beginpunt. Nieuw Niveau biedt ambulante WMO-begeleiding voor volwassenen in regio Amersfoort, Utrecht Zuidoost en Hilversum. Thuis, op maat.',

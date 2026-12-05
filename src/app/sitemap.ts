@@ -1,6 +1,5 @@
 import type { MetadataRoute } from 'next'
-
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.nieuwniveau.nl'
+import { SITE_URL as baseUrl } from '@/siteUrl'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages = [

@@ -3,6 +3,7 @@ import Link from 'next/link'
 import styles from './VoorVerwijzers.module.css'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/voor-verwijzers' },
   title: 'Voor verwijzers — Nieuw Niveau Begeleiding',
   description: 'Informatie voor sociale teams, SLT\'s en andere verwijzers over het aanbod, de aanmeldprocedure en het werkgebied van Nieuw Niveau Begeleiding.',
 }
