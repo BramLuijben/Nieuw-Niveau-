@@ -19,7 +19,7 @@ const methodieken = [
 const praktisch = [
   {
     label: 'Werkgebied',
-    value: 'Amersfoort, Zuidoost Utrecht (ZOU), Hilversum en omstreken',
+    value: 'De Bilt, Bunnik, Utrechtse Heuvelrug, Wijk bij Duurstede en Zeist',
   },
   {
     label: 'Financiering',
@@ -32,10 +32,6 @@ const praktisch = [
   {
     label: 'Aanmelding',
     value: 'Via contactformulier of e-mail, bij voorkeur met een korte omschrijving van de hulpvraag',
-  },
-  {
-    label: 'Beschikbaarheid',
-    value: '[Vul aan met actuele wachttijd of beschikbaarheid]',
   },
   {
     label: 'AGB-code',
@@ -89,7 +85,6 @@ export default function VoorVerwijzers() {
             <p>
               Gebruik het contactformulier en selecteer <em>&ldquo;Verwijzer of sociaal team&rdquo;</em>.
               Vermeld kort de hulpvraag en de contactgegevens van de cliënt of jezelf.
-              Na ontvangst wordt er zo snel mogelijk contact opgenomen.
             </p>
           </div>
           <Link href="/contact" className="btn-primary">
@@ -102,11 +97,6 @@ export default function VoorVerwijzers() {
           <h2>Kwaliteit & certificering</h2>
           <p>
             Nieuw Niveau is KIWA-gecertificeerd op kwalificatieniveau 6.
-            Er wordt gewerkt conform de WKKGZ (Wet kwaliteit, klachten en geschillen zorg),
-            met een onafhankelijke klachtenregeling en een actueel kwaliteitsbeleid.
-          </p>
-          <p>
-            [Vul aan met eventuele aanvullende keurmerken, accreditaties of audits]
           </p>
         </div>
       </div>

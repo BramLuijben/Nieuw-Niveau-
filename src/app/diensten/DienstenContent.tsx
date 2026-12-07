@@ -1,38 +1,10 @@
 'use client'
 
+import Link from 'next/link'
 import { FadeIn, Stagger, StaggerItem } from '@/components/Animate'
 import styles from './Diensten.module.css'
 
-const diensten = [
-  {
-    num: '01',
-    titel: 'Begeleiding via PGB',
-    omschrijving: 'Met een persoonsgebonden budget kies je je eigen begeleider. Jij bepaalt wie er komt en wanneer. Nog geen PGB, maar denk je dat je ervoor in aanmerking komt? We helpen je op weg met de aanvraag.',
-    aanbevolen: false,
-  },
-  {
-    num: '02',
-    titel: 'Particuliere begeleiding',
-    omschrijving: 'Begeleiding kan ook op eigen kosten, zonder indicatie of verwijzing. Neem contact op voor de mogelijkheden.',
-    aanbevolen: false,
-  },
-  {
-    num: '03',
-    titel: 'Onderaannemerschap',
-    omschrijving: 'We werken ook samen met zorgorganisaties als onderaannemer. Die samenwerking bespreken we nu. Zodra er meer bekend is, lees je het hier.',
-    inOntwikkeling: true,
-    aanbevolen: false,
-  },
-  {
-    num: '04',
-    titel: 'Contractuele basis',
-    omschrijving: 'We zijn met verschillende regio\'s in gesprek om cliënten via de WMO te begeleiden op contractbasis.',
-    inOntwikkeling: true,
-    aanbevolen: false,
-  },
-]
-
-const kenmerken: string[] = []
+const gemeenten = ['De Bilt', 'Bunnik', 'Utrechtse Heuvelrug', 'Wijk bij Duurstede', 'Zeist']
 
 export default function DienstenContent() {
   return (
@@ -44,47 +16,47 @@ export default function DienstenContent() {
         </FadeIn>
 
         <FadeIn delay={0.12} from="left">
-          <h1>Flexibel in <em>locatie en frequentie</em></h1>
+          <h1>Wmo-begeleiding in <em>Zuidoost Utrecht</em></h1>
         </FadeIn>
 
         <FadeIn delay={0.2}>
-          <p className={styles.dienstenIntro}>
-            Onze begeleiding past zich aan jou aan. We kijken naar je situatie, je wensen en je doelen, en stemmen daarop af. We zijn actief in Amersfoort, Utrecht Zuidoost, Hilversum en omstreken.
+          <p className={styles.intro}>
+            Nieuw Niveau heeft een contract met de regio Zuidoost Utrecht (ZOU).
+            Daarmee bieden wij ambulante begeleiding vanuit de Wmo in vijf gemeenten.
+          </p>
+          <p className={styles.uitnodiging}>
+            Neem met ons vrijblijvend contact op als je in de onderstaande gemeenten woont.
           </p>
         </FadeIn>
 
-        {/* Drie dienst-kaarten */}
-        <Stagger className={styles.dienstenGrid} stagger={0.12} delay={0.1}>
-          {diensten.map((d) => (
-            <StaggerItem key={d.num} style={{ height: '100%' }}>
-              <div className={`${styles.dienstCard} ${styles.secondary}`}>
+        <FadeIn delay={0.28}>
+          <section className={styles.contract}>
+            <div className={styles.contractTekst}>
+              <h2 className={styles.contractTitel}>Regio Zuidoost Utrecht</h2>
+              <p className={styles.contractDesc}>
+                Wmo-begeleiding met een beschikking van je gemeente.
+              </p>
+            </div>
 
-                <div className={styles.dienstNumRow} style={{ marginTop: 0 }}>
-                  <span className={styles.dienstNum}>{d.num}</span>
-                  <h3 className={styles.dienstTitleDark}>{d.titel}</h3>
-                </div>
-
-                <p className={styles.dienstDescDark}>{d.omschrijving}</p>
-
-                {('kenmerken' in d) && (d as {kenmerken: string[]}).kenmerken.length > 0 && (
-                  <div className={styles.dienstFeatures}>
-                    {(d as {kenmerken: string[]}).kenmerken.map((k) => (
-                      <span key={k} className={styles.dienstFeature}>{k}</span>
-                    ))}
+            <Stagger className={styles.gemeenten} stagger={0.08} delay={0.1}>
+              {gemeenten.map((g, i) => (
+                <StaggerItem key={g}>
+                  <div className={styles.gemeente}>
+                    <span className={styles.gemeenteNum}>{String(i + 1).padStart(2, '0')}</span>
+                    <span className={styles.gemeenteNaam}>{g}</span>
                   </div>
-                )}
+                </StaggerItem>
+              ))}
+            </Stagger>
+          </section>
+        </FadeIn>
 
-              </div>
-            </StaggerItem>
-          ))}
-        </Stagger>
-
-        {/* Kenmerken pills */}
         <FadeIn delay={0.1}>
-          <div className={styles.kenmerkenRow}>
-            {kenmerken.map((k) => (
-              <span key={k} className={styles.kenmerk}>{k}</span>
-            ))}
+          <div className={styles.cta}>
+            <p className={styles.ctaTekst}>Woon je in een van deze gemeenten?</p>
+            <Link href="/contact" className="btn-primary">
+              Neem contact op <span className="arrow">→</span>
+            </Link>
           </div>
         </FadeIn>
       </div>

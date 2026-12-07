@@ -11,10 +11,6 @@ export default function Footer() {
       <span>Nieuw Niveau © {new Date().getFullYear()}</span>
       <span aria-hidden>·</span>
       <Link href="/privacyverklaring">Privacyverklaring</Link>
-      <span aria-hidden>·</span>
-      <Link href="/algemene-voorwaarden">Algemene voorwaarden</Link>
-      <span aria-hidden>·</span>
-      <Link href="/klachtenformulier">Klachtenregeling</Link>
       <Image
         src="/images/keurmerk-kiwa.png"
         alt="KIWA gecertificeerd — kwalificatieniveau 6"

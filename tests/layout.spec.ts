@@ -147,20 +147,6 @@ test.describe('Footer links', () => {
     await expect(page.locator('main')).toBeVisible()
     expect(page.url()).toContain('/privacyverklaring')
   })
-
-  test('algemene-voorwaarden: footer link exists and page loads', async ({ page }) => {
-    await page.goto('/')
-    await page.waitForLoadState('networkidle')
-    const link = page.locator('footer a[href="/algemene-voorwaarden"]')
-    await expect(link).toBeVisible()
-    const href = await link.getAttribute('href')
-    expect(href).toBe('/algemene-voorwaarden')
-    // Confirm page loads correctly
-    await page.goto('/algemene-voorwaarden')
-    await page.waitForLoadState('networkidle')
-    await expect(page.locator('main')).toBeVisible()
-    expect(page.url()).toContain('/algemene-voorwaarden')
-  })
 })
 
 // ─── Typography ───────────────────────────────────────────────────

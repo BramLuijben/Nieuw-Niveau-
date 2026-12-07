@@ -409,7 +409,7 @@ nav {
   width: 100%;
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
+  justify-content: space-between;
   align-items: center;
   gap: 6px 18px;
   letter-spacing: 0.01em;
@@ -421,6 +421,13 @@ nav {
   right: 20px;
   top: 50%;
   transform: translateY(-50%);
+}
+/* Tekst verdeeld over de middelste helft van de footer */
+@media (min-width: 1101px) {
+  .site-footer { padding-left: 25%; padding-right: 25%; }
+}
+@media (max-width: 1100px) {
+  .site-footer { justify-content: center; }
 }
 
 @media (max-width: 600px) {

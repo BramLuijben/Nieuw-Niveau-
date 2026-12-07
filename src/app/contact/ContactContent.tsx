@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import Link from 'next/link'
 import { FadeIn, MotionButton } from '@/components/Animate'
 import styles from './Contact.module.css'
 
@@ -64,7 +65,7 @@ export default function ContactContent() {
               <div className={styles.successCard}>
                 <div className={styles.successIcon}>✓</div>
                 <h3>Bericht ontvangen!</h3>
-                <p>Bedankt voor je bericht. Je ontvangt een bevestiging per e-mail. Ik neem zo snel mogelijk contact met je op.</p>
+                <p>Bedankt voor je bericht.</p>
               </div>
             ) : (
               <form className={styles.contactForm} onSubmit={handleSubmit}>
@@ -137,6 +138,10 @@ export default function ContactContent() {
                     value={form.bericht}
                     onChange={e => setForm({ ...form, bericht: e.target.value })}
                   />
+                  <p className={styles.optional}>
+                    Zet geen medische gegevens in je bericht.{' '}
+                    <Link href="/privacyverklaring">Privacyverklaring</Link>
+                  </p>
                 </div>
 
                 {status === 'error' && (

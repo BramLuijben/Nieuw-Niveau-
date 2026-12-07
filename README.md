@@ -29,12 +29,6 @@ De site draait nu op **http://localhost:3000**
 
 ---
 
-## Teksten aanpassen
-
-Open `content.js` in de projectmap. Alle teksten, contactgegevens en inhoud staan hier gebundeld. Sla op — de wijziging is direct zichtbaar in de browser.
-
----
-
 ## Afbeeldingen vervangen
 
 Vervang de bestanden in `public/images/`:
@@ -99,7 +93,6 @@ import Script from 'next/script'
 
 ```
 nieuw-niveau/
-├── content.js              ← Alle teksten aanpassen
 ├── public/
 │   └── images/             ← Afbeeldingen vervangen
 ├── src/
@@ -109,7 +102,6 @@ nieuw-niveau/
 │   │   ├── voor-wie/       ← Voor wie-pagina
 │   │   ├── werkwijze/      ← Werkwijze-pagina
 │   │   ├── over-mij/       ← Over mij-pagina
-│   │   ├── diensten/       ← Diensten-pagina
 │   │   ├── contact/        ← Contactpagina + formulier
 │   │   └── api/contact/    ← E-mail API (Resend)
 │   └── components/

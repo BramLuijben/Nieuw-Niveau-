@@ -3,13 +3,13 @@ import HomeContent from './HomeContent'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/' },
-  title: { absolute: 'Nieuw Niveau — Ambulante begeleiding in Amersfoort, Utrecht Zuidoost en Hilversum' },
+  title: { absolute: 'Nieuw Niveau: ambulante begeleiding in Zuidoost Utrecht' },
   description:
-    'Vastlopen is een beginpunt. Nieuw Niveau biedt ambulante WMO-begeleiding voor volwassenen in de regio\'s Amersfoort, Utrecht Zuidoost en Hilversum & Gooi. Thuis, op maat.',
+    'Vastlopen is een beginpunt. Nieuw Niveau biedt ambulante WMO-begeleiding voor volwassenen in Zuidoost Utrecht. Thuis, op maat.',
   openGraph: {
-    title: 'Nieuw Niveau — Ambulante begeleiding in Amersfoort, Utrecht Zuidoost en Hilversum',
+    title: 'Nieuw Niveau: ambulante begeleiding in Zuidoost Utrecht',
     description:
-      'Ambulante begeleiding voor volwassenen die klaar zijn voor de volgende stap. Regio Amersfoort, Utrecht Zuidoost en Hilversum & Gooi.',
+      'Ambulante begeleiding voor volwassenen die klaar zijn voor de volgende stap. Regio Zuidoost Utrecht.',
   },
 }
 

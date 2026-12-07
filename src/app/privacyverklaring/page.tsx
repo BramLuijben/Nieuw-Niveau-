@@ -1,155 +1,82 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
 
 export const metadata: Metadata = {
-  title: 'Privacyverklaring — Nieuw Niveau',
+  title: 'Privacyverklaring',
   description: 'Privacyverklaring van Nieuw Niveau Begeleiding.',
   robots: { index: false },
 }
+
+const link = { color: 'var(--zalm-donker)' }
+const lijst = { paddingLeft: '20px', display: 'flex', flexDirection: 'column' as const, gap: '6px' }
 
 export default function Privacyverklaring() {
   return (
     <main className="page" style={{ background: 'var(--creme)' }}>
       <div className="page-inner" style={{ maxWidth: '720px' }}>
 
-        <h1 style={{ fontSize: 'clamp(28px, 4vw, 40px)' }}>Privacyverklaring</h1>
-        <p className="lead" style={{ marginBottom: '48px' }}>
-          Nieuw Niveau Begeleiding — KvK 42035269
-        </p>
+        <h1 style={{ fontSize: 'clamp(28px, 4vw, 40px)', marginBottom: '48px' }}>Privacyverklaring</h1>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
 
           <section>
-            <Kop titel="Verwerkingsverantwoordelijke" />
+            <Kop titel="Wie is verantwoordelijk" />
             <p>
-              Nieuw Niveau Begeleiding, eenmanszaak, KvK 42035269, AGB-code 98108653,
-              gevestigd te Amersfoort. Contactpersoon: Bram Luijben,{' '}
-              <a href="mailto:info@nieuwniveau.nl" style={{ color: 'var(--zalm-donker)' }}>
-                info@nieuwniveau.nl
-              </a>,{' '}
-              <a href="tel:+31614375889" style={{ color: 'var(--zalm-donker)' }}>
-                +31 6 14 37 58 89
-              </a>.
-            </p>
-            <p style={{ marginTop: '8px' }}>Er is geen functionaris voor gegevensbescherming aangesteld.</p>
-          </section>
-
-          <section>
-            <Kop titel="Welke gegevens en waarvoor" />
-            <p>
-              Wij verwerken persoonsgegevens die noodzakelijk zijn voor de uitvoering van ambulante begeleiding. Het gaat om gewone persoonsgegevens (naam, contactgegevens, geboortedatum) en bijzondere categorieën (gezondheidsgegevens, informatie over welzijn en zelfredzaamheid).
-            </p>
-            <p style={{ marginTop: '8px' }}>Doeleinden: het verlenen van begeleiding, het bijhouden van een cliëntdossier, communicatie over de begeleiding en wettelijk verplichte administratie.</p>
-          </section>
-
-          <section>
-            <Kop titel="Rechtsgrondslag" />
-            <p>
-              Gewone persoonsgegevens worden verwerkt op grond van de uitvoering van de begeleidingsovereenkomst en een wettelijke verplichting.
-            </p>
-            <p style={{ marginTop: '8px' }}>
-              Bijzondere persoonsgegevens, waaronder gezondheidsgegevens en informatie over welzijn en zelfredzaamheid, worden uitsluitend verwerkt voor zover dat noodzakelijk is voor het verlenen van ambulante begeleiding en ondersteuning.
+              Nieuw Niveau Begeleiding (eenmanszaak, KvK 42035269), Amersfoort. Bram Luijben,{' '}
+              <a href="mailto:info@nieuwniveau.nl" style={link}>info@nieuwniveau.nl</a>,{' '}
+              <a href="tel:+31614375889" style={link}>+31 6 14 37 58 89</a>.
             </p>
           </section>
 
           <section>
-            <Kop titel="Ontvangers" />
-            <p>
-              Gegevens worden uitsluitend gedeeld met derden voor zover dat noodzakelijk is voor de uitvoering van de begeleiding, indien daarvoor uw toestemming nodig is, of wanneer een wettelijke verplichting daartoe bestaat. Dit kan bijvoorbeeld gaan om verwijzers, gemeenten in het kader van de Wmo, of andere betrokken professionals of organisaties.
-            </p>
-          </section>
-
-          <section>
-            <Kop titel="Verwerkers" />
-            <p>
-              Voor de technische ondersteuning van onze dienstverlening maken wij gebruik van externe dienstverleners, zoals aanbieders van e-mail, hosting, digitale cliëntdossiers en administratiesystemen. Voor zover deze partijen in onze opdracht persoonsgegevens verwerken, sluiten wij met hen een verwerkersovereenkomst.
-            </p>
-          </section>
-
-          <section>
-            <Kop titel="Doorgifte buiten de EER" />
-            <p>Uw gegevens worden niet doorgegeven aan landen buiten de Europese Economische Ruimte.</p>
-          </section>
-
-          <section>
-            <Kop titel="Beveiliging" />
-            <p>
-              Wij nemen passende technische en organisatorische maatregelen om uw persoonsgegevens te beschermen tegen verlies, onbevoegde toegang, misbruik of onrechtmatige verwerking.
-            </p>
-          </section>
-
-          <section>
-            <Kop titel="Bewaartermijnen" />
-            <p>
-              Het cliëntdossier wordt bewaard gedurende de wettelijke bewaartermijn die geldt voor de verleende begeleiding. Andere persoonsgegevens worden niet langer bewaard dan noodzakelijk voor het doel waarvoor zij zijn verzameld.
-            </p>
-          </section>
-
-          <section>
-            <Kop titel="Uw rechten" />
-            <p>U heeft de volgende rechten met betrekking tot uw persoonsgegevens:</p>
-            <ul style={{ marginTop: '10px', paddingLeft: '20px', display: 'flex', flexDirection: 'column', gap: '6px' }}>
-              {[
-                ['Inzage', 'opvragen welke gegevens wij van u verwerken'],
-                ['Rectificatie', 'correctie van onjuiste gegevens'],
-                ['Verwijdering', 'verzoek tot wissen van uw gegevens'],
-                ['Beperking', 'beperking van de verwerking in bepaalde gevallen'],
-                ['Overdraagbaarheid', 'uw gegevens in een gestructureerd formaat ontvangen'],
-                ['Bezwaar', 'bezwaar maken tegen de verwerking'],
-              ].map(([recht, toelichting]) => (
-                <li key={recht} style={{ fontSize: '15px', color: 'var(--zwart-zacht)', lineHeight: '1.5' }}>
-                  <strong style={{ color: 'var(--zwart)' }}>{recht}</strong>
-                  {' — '}{toelichting}
-                </li>
-              ))}
+            <Kop titel="Website en contact" />
+            <ul style={lijst}>
+              <li>Gegevens: wat je invult in het contactformulier of mij stuurt of vertelt (zoals naam, e-mailadres, telefoonnummer, wie je bent en je bericht) en technische gegevens zoals je IP-adres.</li>
+              <li>Doel: je bericht beantwoorden en de website tonen en beveiligen.</li>
+              <li>Grondslag: mijn gerechtvaardigd belang bij het beantwoorden van berichten en bij een werkende, veilige website.</li>
+              <li>Bewaartermijn: niet langer dan nodig voor dit doel.</li>
+              <li>Stuur je een WhatsApp-bericht, dan verwerkt ook WhatsApp (Meta) je gegevens.</li>
             </ul>
-            <p style={{ marginTop: '12px' }}>
-              Verzoeken kunt u indienen via{' '}
-              <a href="mailto:info@nieuwniveau.nl" style={{ color: 'var(--zalm-donker)' }}>info@nieuwniveau.nl</a>.
-              Wij reageren binnen één maand.
-            </p>
           </section>
 
           <section>
-            <Kop titel="Toestemming intrekken" />
+            <Kop titel="Begeleiding" />
+            <ul style={lijst}>
+              <li>Gegevens: naam, contactgegevens, geboortedatum, burgerservicenummer, gegevens over je gezondheid, welzijn en zelfredzaamheid, en gegevens van mantelzorgers over de hulp die zij geven.</li>
+              <li>Herkomst: van jou, van de gemeente en van anderen die bij je begeleiding betrokken zijn.</li>
+              <li>Doel: begeleiding, cliëntdossier, communicatie en administratie.</li>
+              <li>Grondslag: de afspraken met jou over begeleiding en wettelijke verplichtingen. Artikel 5.1.2 van de Wmo 2015 staat toe dat ik hiervoor gegevens gebruik, ook over je gezondheid, als dat nodig is.</li>
+              <li>Zonder deze gegevens kan ik je niet begeleiden.</li>
+              <li>Bewaartermijn: 15 jaar na de laatste wijziging in je dossier, of langer als dat redelijkerwijs nodig is (artikel 5.3.4 Wmo 2015). Je kunt vragen om vernietiging. De wet bepaalt wanneer dat niet kan (artikel 5.3.5 Wmo 2015).</li>
+            </ul>
+          </section>
+
+          <section>
+            <Kop titel="Wie gegevens krijgt" />
+            <ul style={lijst}>
+              <li>Leveranciers die voor mij werken, zoals voor website, e-mail, cliëntdossier en administratie.</li>
+              <li>De gemeente, als de wet of mijn contract met de gemeente dat verplicht.</li>
+              <li>Klachtenportaal Zorg, bij een klacht.</li>
+              <li>Anderen, als je toestemming geeft of als de wet dat toestaat of verplicht.</li>
+            </ul>
+          </section>
+
+          <section>
+            <Kop titel="Buiten Europa" />
             <p>
-              Indien de verwerking berust op uw toestemming, kunt u deze te allen tijde intrekken zonder opgave van redenen. Het intrekken van toestemming heeft geen gevolgen voor de rechtmatigheid van de verwerking vóór de intrekking.
+              Mijn website draait bij Netlify en het contactformulier verstuurt via Resend. Dit zijn Amerikaanse bedrijven. Gegevens kunnen in de Verenigde Staten worden verwerkt. Daarvoor gelden het EU-VS Data Privacy Framework (afspraak tussen Europa en de VS over bescherming van gegevens) of modelcontractbepalingen van de Europese Commissie. Een kopie van die bepalingen vraag je op via{' '}
+              <a href="mailto:info@nieuwniveau.nl" style={link}>info@nieuwniveau.nl</a>.
             </p>
           </section>
 
           <section>
-            <Kop titel="Klacht indienen bij de Autoriteit Persoonsgegevens" />
+            <Kop titel="Je rechten" />
             <p>
-              U heeft het recht een klacht in te dienen bij de Autoriteit Persoonsgegevens als u van mening bent dat uw persoonsgegevens worden verwerkt in strijd met de privacywetgeving. Meer informatie via{' '}
-              <a href="https://www.autoriteitpersoonsgegevens.nl" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--zalm-donker)' }}>
-                autoriteitpersoonsgegevens.nl ↗
-              </a>.
+              Je kunt vragen om inzage, correctie, verwijdering, beperking en overdracht van je gegevens, en bezwaar maken tegen het gebruik. Dat doe je via{' '}
+              <a href="mailto:info@nieuwniveau.nl" style={link}>info@nieuwniveau.nl</a>. Gaf je toestemming, dan kun je die altijd intrekken. Wat daarvoor al gebeurde, blijft rechtmatig. Je kunt ook een klacht indienen bij de Autoriteit Persoonsgegevens:{' '}
+              <a href="https://www.autoriteitpersoonsgegevens.nl" target="_blank" rel="noopener noreferrer" style={link}>https://www.autoriteitpersoonsgegevens.nl</a>
             </p>
           </section>
 
-          <section>
-            <Kop titel="Verstrekking van gegevens" />
-            <p>
-              Het verstrekken van persoonsgegevens is noodzakelijk voor de uitvoering van de begeleidingsovereenkomst en voor het voldoen aan wettelijke verplichtingen. Zonder de benodigde gegevens kan geen begeleiding worden verleend.
-            </p>
-          </section>
-
-          <section>
-            <Kop titel="Geautomatiseerde besluitvorming" />
-            <p>Er vindt geen geautomatiseerde besluitvorming of profilering plaats.</p>
-          </section>
-
-          <section>
-            <Kop titel="Elektronische gegevensuitwisseling" />
-            <p>
-              Indien elektronische uitwisseling van uw gegevens met andere betrokken professionals of organisaties aan de orde is, vragen wij daarvoor uw toestemming voor zover dat wettelijk vereist is. U kunt deze toestemming weigeren of later intrekken.
-            </p>
-          </section>
-
-        </div>
-
-        <div style={{ marginTop: '52px' }}>
-          <Link href="/" className="btn-secondary" style={{ display: 'inline-flex' }}>← Terug naar home</Link>
         </div>
       </div>
     </main>

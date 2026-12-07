@@ -3,12 +3,12 @@ import DienstenContent from './DienstenContent'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/diensten' },
-  title: 'Diensten — PGB, particulier en onderaannemerschap',
+  title: 'Diensten',
   description:
-    'Nieuw Niveau werkt via PGB, particuliere begeleiding of als onderaannemer. Flexibel in locatie en frequentie. Actief in Amersfoort, Utrecht Zuidoost en Hilversum.',
+    'Nieuw Niveau heeft een contract met de regio Zuidoost Utrecht voor Wmo-begeleiding in De Bilt, Bunnik, Utrechtse Heuvelrug, Wijk bij Duurstede en Zeist.',
   openGraph: {
-    title: 'Diensten — Nieuw Niveau',
-    description: 'Begeleiding via PGB, op eigen kosten of via zorgorganisaties. Flexibel, thuis, op maat.',
+    title: 'Diensten | Nieuw Niveau',
+    description: 'Wmo-begeleiding met een contract in de regio Zuidoost Utrecht.',
   },
 }
 
